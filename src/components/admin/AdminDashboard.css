@@ -1,0 +1,116 @@
+/* AdminDashboard.css - Pour la sidebar admin */
+.admin-dashboard {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+.sidebar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  min-height: 100vh;
+  padding: 0;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h4 {
+  color: white;
+  font-weight: 600;
+  padding: 1.5rem 1rem;
+  margin: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.nav-pills {
+  padding: 1rem 0.5rem;
+}
+
+.nav-item {
+  margin-bottom: 0.5rem;
+}
+
+.nav-link {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  border: none;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-align: left;
+  margin: 0 0.5rem;
+  border: 2px solid transparent;
+}
+
+/* État normal - Transparent avec texte blanc */
+.nav-link:not(.active) {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* État hover */
+.nav-link:not(.active):hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+/* État actif - Bouton blanc */
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #667eea !important;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.main-content {
+  background: white;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+/* Animation pour les liens */
+.nav-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link:hover::before {
+  left: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    min-height: auto;
+  }
+  
+  .nav-link {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    margin: 0 0.25rem;
+  }
+  
+  .main-content {
+    padding: 1rem;
+  }
+  
+  .sidebar h4 {
+    padding: 1rem 0.5rem;
+    font-size: 1.1rem;
+  }
+}
